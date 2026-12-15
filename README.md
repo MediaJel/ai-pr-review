@@ -1,5 +1,7 @@
 # AI PR Review — bring your own subscription
 
+![AI PR Review — agentic code review using your existing AI coding subscription](docs/social-preview.png)
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/MediaJel/ai-pr-review)](https://github.com/MediaJel/ai-pr-review/releases)
 [![AI PR Review](https://github.com/MediaJel/ai-pr-review/actions/workflows/ai-review.yml/badge.svg)](https://github.com/MediaJel/ai-pr-review/actions/workflows/ai-review.yml)
