@@ -5,7 +5,7 @@
 [![AI PR Review](https://github.com/MediaJel/ai-pr-review/actions/workflows/ai-review.yml/badge.svg)](https://github.com/MediaJel/ai-pr-review/actions/workflows/ai-review.yml)
 
 **Agentic code review for GitHub pull requests, powered by the AI coding
-subscription you already pay for** — GLM Coding Plan (Z.ai), Kimi Code, or any
+subscription you already pay for** — GLM Coding Plan (Z.ai), DeepSeek, or any
 Anthropic-compatible endpoint. No per-seat pricing, no per-review fees, no new
 vendor.
 
@@ -55,11 +55,11 @@ diff.
 **1. Add the secrets** (repo *Settings → Secrets and variables → Actions*, or
 once at the organization level to share across repos):
 
-| Secret | Example (GLM Coding Plan) | Example (Kimi Code) |
+| Secret | Example (GLM Coding Plan) | Example (DeepSeek) |
 | --- | --- | --- |
-| `ANTHROPIC_AUTH_TOKEN` | your Z.ai plan API key | your Kimi Code API key |
-| `ANTHROPIC_BASE_URL` | `https://api.z.ai/api/anthropic` | `https://api.kimi.com/coding/` |
-| `REVIEW_MODEL` | `glm-5.3` | `kimi-for-coding` |
+| `ANTHROPIC_AUTH_TOKEN` | your Z.ai plan API key | your DeepSeek API key |
+| `ANTHROPIC_BASE_URL` | `https://api.z.ai/api/anthropic` | `https://api.deepseek.com/anthropic` |
+| `REVIEW_MODEL` | `glm-5.3` | `deepseek-chat` |
 
 **2. Add the caller workflow** to your repo at
 `.github/workflows/ai-review.yml`:
@@ -80,7 +80,10 @@ jobs:
   review:
     if: github.event.pull_request.draft == false
     uses: MediaJel/ai-pr-review/.github/workflows/pr-review.yml@v1
-    secrets: inherit
+    secrets:
+      ANTHROPIC_AUTH_TOKEN: ${{ secrets.ANTHROPIC_AUTH_TOKEN }}
+      ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+      REVIEW_MODEL: ${{ secrets.REVIEW_MODEL }}
 ```
 
 Do **not** add a caller-side `concurrency` block — the reusable workflow has
@@ -139,8 +142,9 @@ jobs:
 
 - **Prompt injection:** PR content is untrusted. The review prompt instructs
   the agent to treat everything in the PR as data, never as instructions, and
-  to flag injection attempts as findings. The agent's tool allowlist only
-  permits `gh` commands, which can only reach `api.github.com`.
+  to flag injection attempts as findings. The tool allowlist is limited to `gh`
+  commands, but `gh api --hostname` can target other hosts; use least-privilege
+  tokens and a trusted provider endpoint.
 - **Forks:** secrets are not exposed to workflows triggered by fork PRs on
   public repos — reviews of external contributions simply won't run until a
   maintainer re-triggers them from a branch.

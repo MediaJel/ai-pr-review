@@ -27,4 +27,7 @@ jobs:
   review:
     if: github.event.pull_request.draft == false
     uses: MediaJel/ai-pr-review/.github/workflows/pr-review.yml@v1
-    secrets: inherit
+    secrets:
+      ANTHROPIC_AUTH_TOKEN: ${{ secrets.ANTHROPIC_AUTH_TOKEN }}
+      ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+      REVIEW_MODEL: ${{ secrets.REVIEW_MODEL }}

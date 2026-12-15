@@ -17,4 +17,7 @@ jobs:
     if: github.event.pull_request.draft == false
     # Pinned to a full commit SHA (= v1.1.0) — tags are movable, SHAs are not.
     uses: MediaJel/ai-pr-review/.github/workflows/pr-review.yml@3067d298eaa82c23006c90057ccd989edb5aebe1
-    secrets: inherit
+    secrets:
+      ANTHROPIC_AUTH_TOKEN: ${{ secrets.ANTHROPIC_AUTH_TOKEN }}
+      ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+      REVIEW_MODEL: ${{ secrets.REVIEW_MODEL }}

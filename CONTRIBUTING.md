@@ -18,6 +18,7 @@ workflow, one caller template, docs — so contributions are easy to review.
 2. Fork, branch, and open a PR against `main`.
 3. Your PR will be reviewed by the workflow itself (dogfooding) plus a human.
 4. Keep the caller template and README in sync with any workflow change.
+5. Prompt changes are reviewed by the pinned released workflow, so include a manual before/after run when changing the prompt and update the caller pin with the next release.
 
 ## Committing and releases
 
