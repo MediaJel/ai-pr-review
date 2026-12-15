@@ -40,7 +40,7 @@ Both findings were correct. We fixed them before shipping.
 | --- | --- | --- |
 | Price | $15–30 / dev / month | $0 marginal — uses your existing plan |
 | Review depth | Varies | Full agent: explores files, traces routes, checks consumers |
-| Provider | Locked to theirs | GLM, Kimi, DeepSeek — swap via one secret |
+| Provider | Locked to theirs | GLM, DeepSeek, Kimi (API) — swap via one secret |
 | Data path | Their servers | Straight from GitHub runner to your provider endpoint |
 | Infra to run | None (theirs) | None (GitHub Actions) |
 
