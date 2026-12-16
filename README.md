@@ -1,24 +1,43 @@
-# AI PR Review — bring your own subscription
+<div align="center">
+  <img src="docs/social-preview.png" alt="AI PR Review — agentic code review using your existing AI coding subscription" width="100%" />
 
-![AI PR Review — agentic code review using your existing AI coding subscription](docs/social-preview.png)
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b5cf6?style=flat-square" alt="MIT license" /></a>
+    <a href="https://github.com/MediaJel/ai-pr-review/releases"><img src="https://img.shields.io/github/v/release/MediaJel/ai-pr-review?style=flat-square&color=8b5cf6" alt="Release" /></a>
+    <a href="https://github.com/MediaJel/ai-pr-review/actions/workflows/ai-review.yml"><img src="https://github.com/MediaJel/ai-pr-review/actions/workflows/ai-review.yml/badge.svg" alt="AI PR Review workflow" /></a>
+    <a href="https://github.com/features/actions"><img src="https://img.shields.io/badge/GitHub_Actions-reusable-2088ff?style=flat-square&logo=github-actions&logoColor=white" alt="Reusable GitHub Actions workflow" /></a>
+  </p>
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/MediaJel/ai-pr-review)](https://github.com/MediaJel/ai-pr-review/releases)
-[![AI PR Review](https://github.com/MediaJel/ai-pr-review/actions/workflows/ai-review.yml/badge.svg)](https://github.com/MediaJel/ai-pr-review/actions/workflows/ai-review.yml)
+  <p><strong>Your AI coding subscription is already a review bot.</strong><br />
+  Agentic code review for GitHub pull requests—with no per-seat pricing, per-review fees, or new vendor.</p>
 
-**Agentic code review for GitHub pull requests, powered by the AI coding
-subscription you already pay for** — GLM Coding Plan (Z.ai), DeepSeek, or any
-Anthropic-compatible endpoint. No per-seat pricing, no per-review fees, no new
-vendor.
+  <p>
+    <a href="https://github.com/MediaJel/ai-pr-review/pull/1#issuecomment-7745986240">🔍 See a real review</a> ·
+    <a href="#quickstart">🚀 Two-minute setup</a> ·
+    <a href="#supported-providers">🔌 Supported providers</a> ·
+    <a href="#security-notes">🛡️ Security model</a>
+  </p>
+</div>
 
-If your team has coding-plan subscriptions sitting with unused quota, this
-turns them into a review bot that costs you **$0 per review**.
+---
 
-## See it in action
+<table>
+  <tr>
+    <td width="33%"><strong>💸 $0 marginal review cost</strong><br />Use GLM Coding Plan, DeepSeek, or another Anthropic-compatible endpoint you already have.</td>
+    <td width="33%"><strong>🕵️ An agent, not a diff summary</strong><br />The reviewer explores files, traces routes, checks consumers, and verifies implementation details.</td>
+    <td width="33%"><strong>🔐 Your workflow, your controls</strong><br />Reusable GitHub Actions, explicit secrets, draft handling, and immutable SHA pinning.</td>
+  </tr>
+</table>
 
-This repo reviews its own PRs with the workflow it ships — open any
-[pull request](https://github.com/MediaJel/ai-pr-review/pulls) to see a live,
-unedited review.
+## 🔍 See it in action
+
+This repository reviews its own pull requests with the workflow it ships. The excerpt below comes from [an actual public review](https://github.com/MediaJel/ai-pr-review/pull/1#issuecomment-7745986240).
+
+<a href="https://github.com/MediaJel/ai-pr-review/pull/1#issuecomment-7745986240">
+  <img src="docs/review-example.png" alt="Excerpt from an actual AI PR Review on MediaJel's public launch pull request" width="100%" />
+</a>
+
+Open any [pull request](https://github.com/MediaJel/ai-pr-review/pulls) to see a live, unedited review.
 
 Real excerpts from production use at MediaJel:
 
@@ -36,7 +55,7 @@ Real excerpts from production use at MediaJel:
 
 Both findings were correct. We fixed them before shipping.
 
-## Why not a hosted review bot?
+## ⚖️ Why not a hosted review bot?
 
 | | Hosted bots (CodeRabbit, Copilot, …) | **AI PR Review** |
 | --- | --- | --- |
@@ -52,7 +71,8 @@ pointed at your provider's Anthropic-compatible endpoint — so reviews are done
 by a real agent that can read your repo, not a single chat completion over a
 diff.
 
-## Quickstart (2 minutes)
+<a id="quickstart"></a>
+## 🚀 Quickstart (2 minutes)
 
 **1. Add the secrets** (repo *Settings → Secrets and variables → Actions*, or
 once at the organization level to share across repos):
@@ -99,7 +119,8 @@ major tag — see [Versioning](#versioning).)
 **3. Open a PR.** The review lands as a single PR comment. Switching providers
 later is a secrets change only — no code changes in any repo.
 
-## Supported providers
+<a id="supported-providers"></a>
+## 🔌 Supported providers
 
 | Provider | Endpoint | Model | Status |
 | --- | --- | --- | --- |
@@ -116,7 +137,7 @@ plans are generally licensed for interactive use in supported tools — check
 your plan's terms before pointing CI at it, or use a pay-as-you-go key instead
 (Z.ai's Flash tier is currently free and works fine for smaller diffs).
 
-## Quota and cost control
+## 📊 Quota and cost control
 
 Coding subscriptions typically have rolling rate windows and weekly caps, and
 stop dead at the cap — every PR review burns the key owner's quota. The caller
@@ -140,7 +161,8 @@ jobs:
     if: github.event.label.name == 'ai-review'
 ```
 
-## Security notes
+<a id="security-notes"></a>
+## 🛡️ Security notes
 
 - **Prompt injection:** PR content is untrusted. The review prompt instructs
   the agent to treat everything in the PR as data, never as instructions, and
@@ -156,23 +178,24 @@ jobs:
   write-scoped tokens. If you call a workflow you do not control, pin `uses:`
   to a full commit SHA — tags are movable.
 
-## Versioning
+<a id="versioning"></a>
+## 🏷️ Versioning
 
 Consumers should pin a major tag (`@v1`) or a full commit SHA, not `@main`.
 Releases are immutable semver tags (`v1.0.0`, …); the major tag floats to the
 latest release in that major line. Pinning a SHA is the strongest option.
 
-## Contributing
+## 🤝 Contributing
 
 Issues and PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Good first
 contributions: testing a provider marked "untested" above, prompt
 improvements, and language/framework-specific review heuristics.
 
-## License
+## 📄 License
 
 MIT — see [LICENSE](LICENSE).
 
 ---
 
-Built by [MediaJel](https://github.com/MediaJel). If this saves your team
-money, a star helps others find it.
+<p align="center"><strong>Built by <a href="https://github.com/MediaJel">MediaJel Engineering</a></strong><br />If this saves your team money, a ⭐ helps others find it.</p>
+<p align="center"><a href="https://github.com/MediaJel/mediajel-tracker">Universal Tracker</a> · <a href="https://github.com/MediaJel/ad-reporting-widgets">Reporting Widgets</a> · <a href="https://mediajel.github.io/med-relations/">Engineering Notes</a></p>
