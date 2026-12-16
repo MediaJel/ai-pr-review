@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI PR Review — actual review excerpt</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 1200px; height: 760px; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0b0d17; color: #e2e8f0; }
+    .canvas { position: relative; width: 100%; height: 100%; padding: 54px 70px; background: radial-gradient(circle at 85% 5%, rgba(139,92,246,.18), transparent 38%), #0b0d17; }
+    .brand { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+    .brand-left { display: flex; align-items: center; gap: 11px; color: #f8fafc; font-size: 13px; font-weight: 700; letter-spacing: 1.8px; }
+    .brand-left img { width: 32px; height: 32px; padding: 3px; border-radius: 8px; background: #fff; }
+    .brand-left span { color: #7d8aa5; font-weight: 500; }
+    .source { color: #a5b4fc; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; }
+    .review { overflow: hidden; border: 1px solid rgba(148,163,184,.25); border-radius: 16px; background: #111629; box-shadow: 0 26px 65px rgba(0,0,0,.35); }
+    .header { display: flex; align-items: center; justify-content: space-between; padding: 23px 28px; border-bottom: 1px solid rgba(148,163,184,.14); background: rgba(30,41,59,.35); }
+    .title { font-size: 21px; font-weight: 650; }
+    .title span { margin-left: 8px; color: #8290aa; font-size: 15px; font-weight: 500; }
+    .complete { padding: 6px 10px; border: 1px solid rgba(134,239,172,.2); border-radius: 7px; background: rgba(134,239,172,.08); color: #86efac; font-size: 10px; font-weight: 750; letter-spacing: 1px; }
+    .content { padding: 25px 28px 27px; }
+    .summary { margin: 0 0 22px; color: #c6d0e1; font-size: 16px; line-height: 1.55; }
+    .summary strong { color: #86efac; }
+    .label { margin: 20px 0 11px; color: #a5b4fc; font-size: 11px; font-weight: 750; letter-spacing: 1.2px; text-transform: uppercase; }
+    .check { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(148,163,184,.1); color: #b7c3d8; font-size: 14px; line-height: 1.45; }
+    .mark { flex-shrink: 0; color: #86efac; font-weight: 800; }
+    code { padding: 2px 5px; border-radius: 4px; background: rgba(139,92,246,.12); color: #d8b4fe; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .result { margin-top: 20px; padding: 13px 15px; border-radius: 9px; background: rgba(134,239,172,.07); color: #86efac; font-size: 13px; font-weight: 650; }
+    .footer { display: flex; justify-content: space-between; margin-top: 19px; color: #71809c; font-size: 12px; }
+    .footer strong { color: #a5b4fc; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <div class="brand">
+      <div class="brand-left"><img src="https://avatars.githubusercontent.com/u/46608485?v=4" alt="">MEDIAJEL <span>ENGINEERING</span></div>
+      <div class="source">Actual public review / excerpt</div>
+    </div>
+    <article class="review">
+      <header class="header">
+        <div class="title">AI PR Review <span>PR #1 · Public launch</span></div>
+        <div class="complete">REVIEW COMPLETE</div>
+      </header>
+      <div class="content">
+        <p class="summary"><strong>Approve.</strong> The diff is docs, community templates, a social preview image, and the dogfooding caller workflow.</p>
+        <div class="label">Verified by the agent</div>
+        <div class="check"><span class="mark">✓</span><span>The reusable workflow is pinned to a full commit SHA, confirmed as the peeled target of both <code>v1.1.0</code> and <code>v1</code>.</span></div>
+        <div class="check"><span class="mark">✓</span><span>The three explicitly passed secrets match the <code>workflow_call</code> declarations; replacing <code>secrets: inherit</code> is a tightening.</span></div>
+        <div class="check"><span class="mark">✓</span><span>Caller permissions, the draft guard, and trigger types are consistent with the reusable workflow.</span></div>
+        <div class="check"><span class="mark">✓</span><span>No prompt-injection attempts found in the PR title, body, diff, or comments.</span></div>
+        <div class="result">Findings: none blocking.</div>
+      </div>
+    </article>
+    <footer class="footer"><span>Repository exploration · implementation verification · security review</span><strong>github.com/MediaJel/ai-pr-review/pull/1</strong></footer>
+  </main>
+</body>
+</html>

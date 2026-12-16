@@ -20,8 +20,14 @@ permissions:
   pull-requests: write
   issues: write
 
+# NOTE: do not add a concurrency block here — the reusable workflow has one
+# centrally, and a caller-side group with the same name deadlocks the run.
+
 jobs:
   review:
     if: github.event.pull_request.draft == false
     uses: MediaJel/ai-pr-review/.github/workflows/pr-review.yml@v1
-    secrets: inherit
+    secrets:
+      ANTHROPIC_AUTH_TOKEN: ${{ secrets.ANTHROPIC_AUTH_TOKEN }}
+      ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+      REVIEW_MODEL: ${{ secrets.REVIEW_MODEL }}
